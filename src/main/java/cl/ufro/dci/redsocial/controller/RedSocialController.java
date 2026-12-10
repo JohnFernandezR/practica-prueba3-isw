@@ -16,19 +16,37 @@ public class RedSocialController {
     @Autowired
     private RedSocialService redSocialService;
 
-    // Desafío 2 - Petición 4: Últimos 10 conectados más recientemente
+    // Desafío 1 - Petición 1
+    @GetMapping("/inactivos")
+    public List<Usuario> getUsuariosInactivos() {
+        return redSocialService.obtenerUsuariosInactivos();
+    }
+
+    // Desafío 1 - Petición 2
+    @GetMapping("/seguidos-inactivos")
+    public List<Usuario> getUsuariosConMitadSeguidosInactivos() {
+        return redSocialService.obtenerUsuariosConMitadSeguidosInactivos();
+    }
+
+    // Desafío 1 - Petición 3
+    @GetMapping("/mas-seguidores")
+    public List<Usuario> getUsuariosMasSeguidores() {
+        return redSocialService.obtenerUsuariosMasSeguidores();
+    }
+
+    // Desafío 2 - Petición 4
     @GetMapping("/recientes")
     public List<Usuario> getUltimos10Conectados() {
         return redSocialService.obtenerUltimos10Conectados();
     }
 
-    // Desafío 2 - Petición 5: Usuario(s) más popular(es)
+    // Desafío 2 - Petición 5
     @GetMapping("/mas-populares")
     public List<Usuario> getUsuariosMasPopulares() {
         return redSocialService.obtenerUsuariosMasPopulares();
     }
 
-    // Desafío 2 - Petición 6: Usuario(s) inactivo(s) con más seguidores
+    // Desafío 2 - Petición 6
     @GetMapping("/inactivo-mas-seguidores")
     public List<Usuario> getInactivoMasSeguidores() {
         return redSocialService.obtenerInactivoMasSeguidores();

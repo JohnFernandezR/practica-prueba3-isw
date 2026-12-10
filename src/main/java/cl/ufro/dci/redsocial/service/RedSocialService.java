@@ -110,6 +110,66 @@ public class RedSocialService {
         }
     }
 
+    // DESAFÍO 1 - Petición 1
+    public List<Usuario> obtenerUsuariosInactivos() {
+        List<Usuario> resultado = new ArrayList<>();
+        for (Usuario u : usuariosPorCorreo.values()) {
+            if (u.isInactivo()) {
+                resultado.add(u);
+            }
+        }
+        return resultado;
+    }
+
+    // DESAFÍO 1 - Petición 2
+    public List<Usuario> obtenerUsuariosConMitadSeguidosInactivos() {
+        List<Usuario> resultado = new ArrayList<>();
+
+        for (Usuario u : usuariosPorCorreo.values()) {
+            Set<String> seguidos = u.getSiguiendo();
+            if (seguidos.isEmpty()) {
+                continue;
+            }
+
+            int totalSeguidos = seguidos.size();
+            int seguidosInactivos = 0;
+
+            for (String correoSeguido : seguidos) {
+                Usuario seguido = usuariosPorCorreo.get(correoSeguido);
+                if (seguido != null && seguido.isInactivo()) {
+                    seguidosInactivos++;
+                }
+            }
+
+            if (seguidosInactivos * 2 >= totalSeguidos) {
+                resultado.add(u);
+            }
+        }
+
+        return resultado;
+    }
+
+    // DESAFÍO 1 - Petición 3
+    public List<Usuario> obtenerUsuariosMasSeguidores() {
+        int maxSeguidores = 0;
+
+        for (Usuario u : usuariosPorCorreo.values()) {
+            if (u.getCantidadSeguidores() > maxSeguidores) {
+                maxSeguidores = u.getCantidadSeguidores();
+            }
+        }
+
+        List<Usuario> resultado = new ArrayList<>();
+        for (Usuario u : usuariosPorCorreo.values()) {
+            if (u.getCantidadSeguidores() == maxSeguidores) {
+                resultado.add(u);
+            }
+        }
+
+        return resultado;
+    }
+
+    // DESAFÍO 2 - Petición 4
     public List<Usuario> obtenerUltimos10Conectados() {
         List<Usuario> todos = new ArrayList<>(usuariosPorCorreo.values());
 
@@ -124,6 +184,7 @@ public class RedSocialService {
         return todos.subList(0, limite);
     }
 
+    // DESAFÍO 2 - Petición 5
     public List<Usuario> obtenerUsuariosMasPopulares() {
         int maxPopularidad = Integer.MIN_VALUE;
 
@@ -145,6 +206,7 @@ public class RedSocialService {
         return resultado;
     }
 
+    // DESAFÍO 2 - Petición 6
     public List<Usuario> obtenerInactivoMasSeguidores() {
         int maxSeguidoresInactivo = -1;
 
