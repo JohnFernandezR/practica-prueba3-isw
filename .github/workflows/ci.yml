@@ -1,0 +1,27 @@
+name: Build Spring Boot CI
+
+on:
+  push:
+    branches:
+      - develop
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout del repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar JDK 21
+        uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+          cache: maven
+
+      - name: Dar permisos de ejecución a mvnw
+        run: chmod +x mvnw
+
+      - name: Construir proyecto con Maven
+        run: ./mvnw clean package -DskipTests
